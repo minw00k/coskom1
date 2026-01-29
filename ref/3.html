@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html class="dark" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>포트폴리오 리스크 시뮬레이션</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00f2ff",
+                        "secondary": "#7000ff",
+                        "background-dark": "#050a12",
+                        "accent-pink": "#ff00e5",
+                        "accent-green": "#00ff9d"
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    }
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .neon-border {
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+        }
+        .safety-gauge {
+            background: conic-gradient(from 180deg at 50% 50%, #00f2ff 0deg, #7000ff 180deg, #ff00e5 360deg);
+        }
+        ::-webkit-scrollbar {
+            width: 0px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark font-display text-white selection:bg-primary/30">
+<div class="relative flex h-screen w-full flex-col overflow-hidden max-w-[430px] mx-auto shadow-2xl border-x border-white/5 bg-[#050a12]">
+<header class="sticky top-0 z-50 flex items-center bg-background-dark/80 backdrop-blur-xl p-4 pb-4 justify-between border-b border-white/5">
+<div class="flex size-10 items-center justify-center cursor-pointer rounded-full hover:bg-white/5">
+<span class="material-symbols-outlined text-white text-2xl">arrow_back_ios_new</span>
+</div>
+<h1 class="text-white text-lg font-bold tracking-tight flex-1 text-center pr-10">리스크 시뮬레이션</h1>
+</header>
+<main class="flex-1 overflow-y-auto pb-32">
+<section class="p-6">
+<div class="relative flex flex-col items-center justify-center p-8 rounded-[2.5rem] glass-card overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-secondary/10 opacity-50"></div>
+<div class="relative z-10 flex flex-col items-center">
+<div class="relative w-40 h-40 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="45" stroke="rgba(255,255,255,0.05)" stroke-width="8"></circle>
+<circle cx="50" cy="50" fill="none" r="45" stroke="url(#paint0_linear)" stroke-dasharray="210 283" stroke-linecap="round" stroke-width="8"></circle>
+<defs>
+<linearGradient gradientUnits="userSpaceOnUse" id="paint0_linear" x1="0" x2="100" y1="0" y2="100">
+<stop stop-color="#00f2ff"></stop>
+<stop offset="1" stop-color="#7000ff"></stop>
+</linearGradient>
+</defs>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-4xl font-bold text-white">74</span>
+<span class="text-[10px] uppercase tracking-widest text-primary font-bold">Safety Score</span>
+</div>
+</div>
+<p class="mt-4 text-sm text-white/60 font-medium">현재 포트폴리오 상태: <span class="text-accent-green">안정적</span></p>
+</div>
+</div>
+</section>
+<section class="px-6 pb-4">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-white text-lg font-bold">What-if 시나리오</h2>
+<span class="text-xs text-primary font-semibold">AI 예측 모델 v2.4</span>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<div class="group relative p-[1px] rounded-2xl bg-gradient-to-r from-white/10 to-transparent hover:from-primary/50 hover:to-secondary/50 transition-all duration-500">
+<div class="glass-card rounded-2xl p-5 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-red-500/20 flex items-center justify-center text-red-400">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+<div>
+<h3 class="text-white font-bold text-sm">미 금리 0.5%p 인상</h3>
+<p class="text-white/40 text-[11px]">Macro Event Simulation</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-red-400 font-bold text-sm">-4.2%</p>
+<p class="text-[10px] text-white/30 uppercase">Expected</p>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between text-[11px] text-white/60">
+<span>NVDA</span>
+<span class="text-red-400">-6.8%</span>
+</div>
+<div class="h-1 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-red-500 w-[68%]"></div>
+</div>
+<div class="flex justify-between text-[11px] text-white/60">
+<span>AAPL</span>
+<span class="text-red-400">-3.1%</span>
+</div>
+<div class="h-1 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-red-500 w-[31%]"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="group relative p-[1px] rounded-2xl bg-gradient-to-r from-white/10 to-transparent">
+<div class="glass-card rounded-2xl p-5 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-orange-500/20 flex items-center justify-center text-orange-400">
+<span class="material-symbols-outlined">oil_barrel</span>
+</div>
+<div>
+<h3 class="text-white font-bold text-sm">유가 폭등 ($100 돌파)</h3>
+<p class="text-white/40 text-[11px]">Commodity Spike</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-accent-green font-bold text-sm">+1.8%</p>
+<p class="text-[10px] text-white/30 uppercase">Expected</p>
+</div>
+</div>
+<p class="text-[11px] text-white/50 leading-relaxed">
+                                정유주 및 에너지 섹터 비중으로 인해 포트폴리오 방어력이 높습니다.
+                            </p>
+</div>
+</div>
+<div class="group relative p-[1px] rounded-2xl bg-gradient-to-r from-white/10 to-transparent">
+<div class="glass-card rounded-2xl p-5 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+<div>
+<h3 class="text-white font-bold text-sm">AI 반도체 수요 폭증</h3>
+<p class="text-white/40 text-[11px]">Industry Specific</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-primary font-bold text-sm">+12.5%</p>
+<p class="text-[10px] text-white/30 uppercase">Expected</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="p-6">
+<div class="rounded-2xl bg-gradient-to-br from-secondary/20 to-primary/10 border border-white/10 p-5">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary text-xl">auto_awesome</span>
+<h4 class="text-sm font-bold text-white">AI 리스크 진단</h4>
+</div>
+<p class="text-xs text-white/70 leading-relaxed mb-4">
+                        밤사이 뉴욕 증시는 연준의 발언으로 변동성이 심화되었습니다. 현재 귀하의 포트폴리오는 금리 민감주 비중이 64%로, 하반기 금리 인하 시점에 따른 추가 대응 전략이 필요합니다.
+                    </p>
+<button class="w-full py-3 rounded-xl bg-white/5 text-xs font-semibold text-primary border border-primary/20 hover:bg-primary/5 transition-colors">
+                        상세 리포트 보기
+                    </button>
+</div>
+</section>
+</main>
+<div class="absolute bottom-0 left-0 right-0 p-6 bg-background-dark/90 backdrop-blur-2xl border-t border-white/5">
+<button class="w-full h-14 bg-gradient-to-r from-primary to-secondary text-background-dark font-extrabold rounded-2xl active:scale-[0.98] transition-all shadow-[0_0_20px_rgba(0,242,255,0.3)] flex items-center justify-center gap-2 group">
+<span>커스텀 시뮬레이션 시작</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">bolt</span>
+</button>
+<div class="mt-4 flex justify-around items-center opacity-40">
+<span class="material-symbols-outlined text-white">home</span>
+<span class="material-symbols-outlined text-primary">analytics</span>
+<span class="material-symbols-outlined text-white">notifications</span>
+<span class="material-symbols-outlined text-white">person</span>
+</div>
+</div>
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-36 h-6 bg-black rounded-b-2xl z-[100]"></div>
+</div>
+
+</body></html>

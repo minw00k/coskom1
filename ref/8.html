@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f20d0d",
+                        "background-light": "#f8f5f5",
+                        "background-dark": "#221010",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(242, 13, 13, 0.7); border-color: rgba(242, 13, 13, 0.5); }
+            70% { box-shadow: 0 0 0 15px rgba(242, 13, 13, 0); border-color: rgba(242, 13, 13, 1); }
+            100% { box-shadow: 0 0 0 0 rgba(242, 13, 13, 0); border-color: rgba(242, 13, 13, 0.5); }
+        }
+        .neon-pulse {
+            animation: pulse-red 2s infinite;
+        }
+        .glass-morphism {
+            background: rgba(35, 16, 16, 0.7);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+        .bg-dimmed-dashboard {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://placeholder.pics/svg/600x1200');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased">
+<!-- Full screen container with dimmed background simulating the dashboard behind -->
+<div class="relative flex min-h-screen w-full flex-col items-center justify-center p-6 bg-dimmed-dashboard overflow-hidden" data-alt="Darkened stock market dashboard background">
+<!-- Dismiss Button -->
+<div class="absolute top-6 right-6">
+<button class="text-white/60 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">close</span>
+</button>
+</div>
+<!-- Emergency Alert Card -->
+<div class="glass-morphism neon-pulse w-full max-w-[400px] rounded-xl border-2 border-primary/50 flex flex-col items-center p-8 shadow-2xl">
+<!-- Alert Icon -->
+<div class="mb-4">
+<div class="bg-primary/20 p-3 rounded-full">
+<span class="material-symbols-outlined text-primary text-4xl leading-none">warning</span>
+</div>
+</div>
+<!-- Top Header Label -->
+<p class="text-primary text-sm font-bold tracking-widest uppercase mb-2">긴급 이벤트 알림</p>
+<!-- Stock Symbol -->
+<h1 class="text-white tracking-tight text-[48px] font-extrabold leading-tight text-center">AAPL</h1>
+<!-- Percentage Change -->
+<div class="flex items-center gap-1 mb-6">
+<span class="material-symbols-outlined text-primary font-bold">trending_down</span>
+<h2 class="text-primary tracking-tight text-[32px] font-bold leading-tight text-center">-5.42%</h2>
+</div>
+<!-- AI Analysis Card -->
+<div class="w-full mb-8">
+<div class="bg-white/5 rounded-lg p-5 border border-white/10 relative overflow-hidden">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-blue-400 text-sm">smart_toy</span>
+<p class="text-blue-400 text-xs font-bold uppercase tracking-wider">AI 원인 분석</p>
+</div>
+<p class="text-white/90 text-[15px] font-medium leading-relaxed">
+                        미 연준의 금리 인상 발표 가능성으로 인한 기술주 중심의 급격한 매도세가 관측되었습니다.
+                    </p>
+<div class="absolute -bottom-4 -right-4 opacity-10">
+<span class="material-symbols-outlined text-8xl text-white">analytics</span>
+</div>
+</div>
+</div>
+<!-- Action Button Group -->
+<div class="flex flex-col gap-3 w-full">
+<!-- Primary Action -->
+<button class="flex items-center justify-center gap-2 overflow-hidden rounded-lg h-14 bg-primary text-white text-lg font-bold transition-transform active:scale-95 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">bolt</span>
+<span class="truncate">자동매매 실행</span>
+</button>
+<!-- Secondary Action -->
+<button class="flex items-center justify-center gap-2 overflow-hidden rounded-lg h-14 bg-white/10 hover:bg-white/20 text-white text-lg font-bold transition-colors border border-white/10">
+<span class="material-symbols-outlined">description</span>
+<span class="truncate">리포트 확인</span>
+</button>
+</div>
+<p class="mt-6 text-white/40 text-[11px] text-center">
+                AI 분석 결과는 투자 참고용이며 최종 결정은 본인에게 있습니다.
+            </p>
+</div>
+<!-- Bottom Home Indicator Area (iOS Style) -->
+<div class="absolute bottom-2 w-32 h-1 bg-white/20 rounded-full"></div>
+</div>
+</body></html>

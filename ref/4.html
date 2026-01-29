@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html class="dark" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI 자동 매매 히스토리</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "success": "#10b981",
+                        "danger": "#ef4444",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .chart-gradient {
+            background: linear-gradient(180deg, rgba(19, 127, 236, 0.15) 0%, rgba(19, 127, 236, 0) 100%);
+        }
+        body {
+            min-height: 100dvh;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white">
+<div class="relative flex h-screen w-full flex-col overflow-hidden max-w-[430px] mx-auto shadow-2xl border-x border-white/5">
+<header class="sticky top-0 z-50 flex items-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md p-4 pb-2 justify-between">
+<div class="text-white flex size-10 shrink-0 items-center justify-center cursor-pointer rounded-full hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-2xl">arrow_back_ios_new</span>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10">AI 자동 매매 히스토리</h2>
+</header>
+<main class="flex-1 overflow-y-auto pb-6">
+<section class="p-4">
+<div class="glass-card rounded-2xl p-5 relative overflow-hidden">
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div>
+<p class="text-[#92adc9] text-xs font-medium">자동 익절/손절 보호 누적 성과</p>
+<h3 class="text-2xl font-bold text-white mt-1">+14.2%</h3>
+</div>
+<div class="bg-primary/20 px-2 py-1 rounded text-primary text-[10px] font-bold">
+                            Live Monitoring
+                        </div>
+</div>
+<div class="h-24 w-full relative mt-4">
+<svg class="w-full h-full overflow-visible" viewBox="0 0 400 100">
+<path d="M0,80 Q50,75 80,60 T140,65 T200,40 T280,45 T340,20 T400,10" fill="none" stroke="#137fec" stroke-width="3"></path>
+<path class="chart-gradient" d="M0,80 Q50,75 80,60 T140,65 T200,40 T280,45 T340,20 T400,10 L400,100 L0,100 Z"></path>
+<circle cx="400" cy="10" fill="#137fec" r="4"></circle>
+</svg>
+</div>
+<div class="flex justify-between mt-4 border-t border-white/5 pt-3">
+<div class="text-center">
+<p class="text-[10px] text-[#92adc9]">전체 거래</p>
+<p class="text-sm font-bold text-white">128건</p>
+</div>
+<div class="text-center">
+<p class="text-[10px] text-[#92adc9]">방어 수익</p>
+<p class="text-sm font-bold text-success">+$2,450</p>
+</div>
+<div class="text-center">
+<p class="text-[10px] text-[#92adc9]">성공률</p>
+<p class="text-sm font-bold text-white">78.4%</p>
+</div>
+</div>
+</div>
+</section>
+<section class="px-4 mt-2">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-white text-lg font-bold">매매 상세 기록</h3>
+<div class="flex gap-2">
+<button class="bg-white/5 px-3 py-1 rounded-full text-xs text-[#92adc9] flex items-center gap-1">
+                            필터 <span class="material-symbols-outlined text-sm">tune</span>
+</button>
+</div>
+</div>
+<div class="space-y-3">
+<div class="glass-card rounded-xl p-4 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center border border-white/10">
+<span class="text-xs font-bold">NVDA</span>
+</div>
+<div>
+<p class="text-sm font-bold text-white">NVIDIA Corp.</p>
+<p class="text-[10px] text-[#92adc9]">2023.11.24 23:45 (EST)</p>
+</div>
+</div>
+<div class="text-right">
+<span class="bg-danger/20 text-danger text-[10px] font-bold px-2 py-0.5 rounded">SELL</span>
+<p class="text-sm font-bold text-danger mt-1">-1.20%</p>
+</div>
+</div>
+<div class="bg-white/5 rounded-lg p-3 flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-lg">auto_awesome</span>
+<div class="flex-1">
+<p class="text-[11px] text-[#92adc9] leading-relaxed">
+                                    뉴스 분석: 미 상무부 반도체 수출 규제 강화 가능성 보도. 리스크 관리 모델에 의해 선제적 매도 실행.
+                                </p>
+<a class="text-[11px] text-primary mt-1 inline-flex items-center gap-0.5 font-medium" href="#">
+                                    AI 리포트 상세보기 <span class="material-symbols-outlined text-xs">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+<div class="glass-card rounded-xl p-4 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center border border-white/10">
+<span class="text-xs font-bold">AAPL</span>
+</div>
+<div>
+<p class="text-sm font-bold text-white">Apple Inc.</p>
+<p class="text-[10px] text-[#92adc9]">2023.11.24 10:15 (EST)</p>
+</div>
+</div>
+<div class="text-right">
+<span class="bg-primary/20 text-primary text-[10px] font-bold px-2 py-0.5 rounded">BUY</span>
+<p class="text-sm font-bold text-white mt-1">$192.42</p>
+</div>
+</div>
+<div class="bg-white/5 rounded-lg p-3 flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-lg">auto_awesome</span>
+<div class="flex-1">
+<p class="text-[11px] text-[#92adc9] leading-relaxed">
+                                    뉴스 분석: 홀리데이 시즌 수요 급증 전망 및 공급망 안정화 데이터 확인. 지지선 확보 후 자동 매수.
+                                </p>
+<a class="text-[11px] text-primary mt-1 inline-flex items-center gap-0.5 font-medium" href="#">
+                                    AI 리포트 상세보기 <span class="material-symbols-outlined text-xs">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+<div class="glass-card rounded-xl p-4 flex flex-col gap-3 border-l-2 border-l-orange-500/50">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center border border-white/10">
+<span class="text-xs font-bold">TSLA</span>
+</div>
+<div>
+<p class="text-sm font-bold text-white">Tesla, Inc.</p>
+<p class="text-[10px] text-[#92adc9]">2023.11.23 21:30 (EST)</p>
+</div>
+</div>
+<div class="text-right">
+<span class="bg-orange-500/20 text-orange-400 text-[10px] font-bold px-2 py-0.5 rounded">MANUAL SELL</span>
+<p class="text-sm font-bold text-success mt-1">+4.52%</p>
+</div>
+</div>
+<div class="bg-white/5 rounded-lg p-3 flex items-start gap-3">
+<span class="material-symbols-outlined text-orange-400 text-lg">person</span>
+<div class="flex-1">
+<p class="text-[11px] text-[#92adc9] leading-relaxed">
+                                    사용자 직접 매도 실행. AI 권고 가격 도달 전 수동 수익 실현.
+                                </p>
+</div>
+</div>
+</div>
+<div class="glass-card rounded-xl p-4 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center border border-white/10">
+<span class="text-xs font-bold">MSFT</span>
+</div>
+<div>
+<p class="text-sm font-bold text-white">Microsoft Corp.</p>
+<p class="text-[10px] text-[#92adc9]">2023.11.23 15:20 (EST)</p>
+</div>
+</div>
+<div class="text-right">
+<span class="bg-danger/20 text-danger text-[10px] font-bold px-2 py-0.5 rounded">SELL</span>
+<p class="text-sm font-bold text-success mt-1">+2.84%</p>
+</div>
+</div>
+<div class="bg-white/5 rounded-lg p-3 flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-lg">auto_awesome</span>
+<div class="flex-1">
+<p class="text-[11px] text-[#92adc9] leading-relaxed">
+                                    뉴스 분석: 실적 발표 후 단기 고점 징후 포착. 설정된 '자동 익절' 알고리즘에 의해 분할 매도 완료.
+                                </p>
+<a class="text-[11px] text-primary mt-1 inline-flex items-center gap-0.5 font-medium" href="#">
+                                    AI 리포트 상세보기 <span class="material-symbols-outlined text-xs">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<nav class="sticky bottom-0 left-0 right-0 bg-background-dark/95 backdrop-blur-xl border-t border-white/10 px-6 py-3 flex justify-between items-center pb-8">
+<div class="flex flex-col items-center gap-1 opacity-50">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px]">대시보드</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined">history</span>
+<span class="text-[10px] font-bold">히스토리</span>
+</div>
+<div class="flex flex-col items-center gap-1 opacity-50">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="text-[10px]">시장분석</span>
+</div>
+<div class="flex flex-col items-center gap-1 opacity-50">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px]">설정</span>
+</div>
+</nav>
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-7 bg-background-dark rounded-b-3xl z-[100] hidden md:block"></div>
+</div>
+
+</body></html>

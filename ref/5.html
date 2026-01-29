@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html class="dark" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>글로벌 야간 이슈 타임라인</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#0a0f14",
+                        "positive": "#00ff88",
+                        "negative": "#ff3b3b",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "system-ui", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .timeline-line {
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, rgba(19, 127, 236, 0.3) 0%, rgba(19, 127, 236, 0.1) 100%);
+        }
+        .neon-glow-pos {
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.2);
+        }
+        .neon-glow-neg {
+            box-shadow: 0 0 10px rgba(255, 59, 59, 0.2);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark font-display text-white">
+<div class="relative flex h-screen w-full flex-col overflow-hidden max-w-[430px] mx-auto shadow-2xl border-x border-white/5">
+<header class="sticky top-0 z-50 flex items-center bg-background-dark/80 backdrop-blur-xl p-4 border-b border-white/5">
+<div class="flex size-10 items-center justify-center cursor-pointer rounded-full hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-2xl">arrow_back_ios_new</span>
+</div>
+<div class="flex-1 text-center pr-10">
+<h1 class="text-lg font-bold tracking-tight">글로벌 야간 이슈 타임라인</h1>
+<p class="text-[10px] text-[#92adc9] uppercase tracking-widest">24H AI Market Analysis</p>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto relative px-4 pt-6 pb-20">
+<div class="timeline-line"></div>
+<div class="space-y-8">
+<div class="relative pl-10">
+<div class="absolute left-[13px] top-1.5 size-3.5 rounded-full bg-primary ring-4 ring-primary/20 z-10"></div>
+<div class="mb-2">
+<span class="text-xs font-bold text-primary">오늘 오전 07:30</span>
+<h2 class="text-xl font-bold">밤사이 뉴욕 증시 요약</h2>
+</div>
+<div class="glass-card rounded-2xl p-4 flex flex-col gap-3">
+<p class="text-sm text-[#92adc9] leading-relaxed">
+                            연준의 금리 동결 시그널과 기술주 중심의 강력한 매수세가 유입되며 나스닥이 신고가를 경신했습니다. 보유 종목 중 <span class="text-white font-semibold">NVDA</span>의 영향이 가장 큽니다.
+                        </p>
+</div>
+</div>
+<div class="relative pl-10">
+<div class="absolute left-[15px] top-1.5 size-2.5 rounded-full bg-white/30 z-10"></div>
+<div class="mb-2 flex items-center justify-between">
+<span class="text-xs font-medium text-white/50">오전 04:15 • Reuters</span>
+<div class="px-2 py-0.5 rounded bg-positive/10 text-positive text-[10px] font-bold border border-positive/20 neon-glow-pos">Positive</div>
+</div>
+<div class="glass-card rounded-2xl p-4 space-y-3">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-[15px] leading-tight flex-1 pr-4">차세대 AI 가속기 공급 계약 체결 발표</h3>
+<span class="px-2 py-1 rounded bg-white/5 text-[10px] font-bold text-[#92adc9] border border-white/10">NVDA</span>
+</div>
+<div class="flex gap-2 items-start bg-white/5 p-3 rounded-xl">
+<span class="material-symbols-outlined text-primary text-sm mt-0.5">smart_toy</span>
+<p class="text-xs text-[#92adc9] leading-normal italic">
+                                "빅테크 기업들과의 대규모 공급 계약이 가시화되며 향후 분기 실적 추정치가 15% 상향 조정되었습니다."
+                            </p>
+</div>
+</div>
+</div>
+<div class="relative pl-10">
+<div class="absolute left-[15px] top-1.5 size-2.5 rounded-full bg-white/30 z-10"></div>
+<div class="mb-2 flex items-center justify-between">
+<span class="text-xs font-medium text-white/50">오전 02:40 • Bloomberg</span>
+<div class="px-2 py-0.5 rounded bg-negative/10 text-negative text-[10px] font-bold border border-negative/20 neon-glow-neg">Negative</div>
+</div>
+<div class="glass-card rounded-2xl p-4 space-y-3">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-[15px] leading-tight flex-1 pr-4">미국 내 주요 공장 가동 중단 우려</h3>
+<span class="px-2 py-1 rounded bg-white/5 text-[10px] font-bold text-[#92adc9] border border-white/10">TSLA</span>
+</div>
+<div class="flex gap-2 items-start bg-white/5 p-3 rounded-xl">
+<span class="material-symbols-outlined text-primary text-sm mt-0.5">smart_toy</span>
+<p class="text-xs text-[#92adc9] leading-normal italic">
+                                "공급망 차질로 인한 일시적 생산 감소가 예상됩니다. 단기적인 주가 변동성 확대에 유의가 필요합니다."
+                            </p>
+</div>
+</div>
+</div>
+<div class="relative pl-10">
+<div class="absolute left-[15px] top-1.5 size-2.5 rounded-full bg-white/30 z-10"></div>
+<div class="mb-2 flex items-center justify-between">
+<span class="text-xs font-medium text-white/50">오전 01:20 • CNBC</span>
+<div class="px-2 py-0.5 rounded bg-positive/10 text-positive text-[10px] font-bold border border-positive/20 neon-glow-pos">Positive</div>
+</div>
+<div class="glass-card rounded-2xl p-4 space-y-3">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-[15px] leading-tight flex-1 pr-4">클라우드 서비스 구독료 인상안 발표</h3>
+<span class="px-2 py-1 rounded bg-white/5 text-[10px] font-bold text-[#92adc9] border border-white/10">MSFT</span>
+</div>
+<div class="flex gap-2 items-start bg-white/5 p-3 rounded-xl">
+<span class="material-symbols-outlined text-primary text-sm mt-0.5">smart_toy</span>
+<p class="text-xs text-[#92adc9] leading-normal italic">
+                                "구독 경제 모델의 수익성 개선 기대감이 반영되며 기관 매수세가 유입되었습니다."
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<div class="absolute bottom-0 left-0 right-0 p-4 bg-background-dark/90 backdrop-blur-xl border-t border-white/5 flex gap-3">
+<button class="flex-1 h-14 bg-white/5 border border-white/10 text-white font-bold rounded-2xl flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">refresh</span>
+<span>업데이트</span>
+</button>
+<button class="flex-[2] h-14 bg-primary text-white font-bold rounded-2xl shadow-lg shadow-primary/20 flex items-center justify-center gap-2">
+<span>내 포트폴리오 영향 분석</span>
+<span class="material-symbols-outlined">trending_up</span>
+</button>
+</div>
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-black rounded-b-2xl z-[60]"></div>
+</div>
+
+</body></html>

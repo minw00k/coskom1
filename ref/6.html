@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html class="dark" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>종목별 리스크 및 자동매매 설정</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#0a0f14",
+                        "neon-green": "#39ff14",
+                        "neon-blue": "#00f3ff",
+                        "neon-red": "#ff3131"
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1)
+    }
+.slider-thumb::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: #fff;
+    cursor: pointer;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(19, 127, 236, 0.8)
+    }
+input[type="range"] {
+    -webkit-appearance: none;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 9999px;
+    height: 4px
+    }
+select {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuADXnLdj2_a8TJmiUmN1qASQjTVFN1_eItCJMm5E7M2d_y7dMeWshjJsPqMh2Qk8FKY38FTASWJZq78MTGFi85-_mky3LZBG0EpApKkRvdgDWfXChMGUyK2jP_N8ZM1QqyIx9drWJR2TKmxgMHk4F8T91DmbFzHHFt65-L5NZ1oFW1IQOUzbw7OZ37YCfrYZjuYHDXtVdHaXugqF9qDVx3tre5ZysoOtyTBc61EiS3xbKb6IPA9FOW1208tT_8NSLQ679loiOItpAM);
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+    padding-right: 2.5rem;
+    -webkit-appearance: none;
+    appearance: none
+    }</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark font-display text-white antialiased">
+<div class="relative flex h-screen w-full flex-col overflow-hidden max-w-[430px] mx-auto shadow-2xl border-x border-white/5 bg-background-dark">
+<header class="sticky top-0 z-50 flex items-center bg-background-dark/80 backdrop-blur-md p-4 pb-4 justify-between border-b border-white/5">
+<div class="text-white flex size-10 shrink-0 items-center justify-center cursor-pointer rounded-full hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-2xl">arrow_back_ios_new</span>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10">종목별 리스크 설정</h2>
+</header>
+<main class="flex-1 overflow-y-auto pb-32">
+<section class="p-4">
+<div class="flex items-center justify-between p-4 glass-card rounded-2xl bg-primary/10 border-primary/20">
+<div>
+<p class="text-xs text-[#92adc9] uppercase tracking-wider font-semibold">전체 모니터링 상태</p>
+<p class="text-white text-lg font-bold">3개 종목 자동 매매 중</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neon-green opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-neon-green"></span>
+</span>
+<span class="text-neon-green text-xs font-bold">LIVE</span>
+</div>
+</div>
+</section>
+<section class="px-4 space-y-4">
+<h3 class="text-white/60 text-sm font-bold px-1 mb-2 uppercase tracking-widest">보유 종목 설정</h3>
+<div class="glass-card rounded-3xl p-5 space-y-5">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center border border-white/10">
+<span class="material-symbols-outlined text-white">shield_moon</span>
+</div>
+<div>
+<h4 class="text-white font-bold text-base">Apple Inc.</h4>
+<p class="text-xs text-[#92adc9]">AAPL · $182.52</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<label class="relative flex h-[28px] w-[50px] cursor-pointer items-center rounded-full bg-white/10 p-1 has-[:checked]:bg-primary transition-all duration-300">
+<div class="h-full aspect-square rounded-full bg-white shadow-md transition-transform duration-300 transform translate-x-0 parent-checked:translate-x-[22px]"></div>
+<input checked="" class="invisible absolute peer" type="checkbox"/>
+<div class="absolute right-1.5 h-full flex items-center peer-checked:hidden">
+<span class="text-[8px] font-bold text-white/40">OFF</span>
+</div>
+<div class="absolute left-1.5 h-full flex items-center hidden peer-checked:flex">
+<span class="text-[8px] font-bold text-white">ON</span>
+</div>
+</label>
+<span class="text-[10px] text-[#92adc9] font-medium">개별 자동매매</span>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center text-sm">
+<span class="text-white/70">AI 민감도 모델</span>
+<select class="bg-white/5 border border-white/10 rounded-lg text-xs py-1.5 pl-3 pr-8 focus:ring-primary focus:border-primary text-white">
+<option>예민한 모델 (Sensitive)</option>
+<option selected="">보통 모델 (Normal)</option>
+<option>둔한 모델 (Dull)</option>
+</select>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-end">
+<span class="text-sm text-white/70">손절 기준 설정</span>
+<span class="text-neon-red font-bold">- 3.5%</span>
+</div>
+<input class="w-full slider-thumb" max="15" min="1" type="range" value="3.5"/>
+</div>
+</div>
+<div class="glass-card rounded-3xl p-5 space-y-5">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center border border-white/10">
+<span class="material-symbols-outlined text-white">bolt</span>
+</div>
+<div>
+<h4 class="text-white font-bold text-base">Tesla Inc.</h4>
+<p class="text-xs text-[#92adc9]">TSLA · $201.20</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<label class="relative flex h-[28px] w-[50px] cursor-pointer items-center rounded-full bg-white/10 p-1 has-[:checked]:bg-primary transition-all duration-300">
+<div class="h-full aspect-square rounded-full bg-white shadow-md"></div>
+<input checked="" class="invisible absolute" type="checkbox"/>
+</label>
+<span class="text-[10px] text-[#92adc9] font-medium">개별 자동매매</span>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center text-sm">
+<span class="text-white/70">AI 민감도 모델</span>
+<select class="bg-white/5 border border-white/10 rounded-lg text-xs py-1.5 pl-3 pr-8 focus:ring-primary focus:border-primary text-white">
+<option selected="">예민한 모델 (Sensitive)</option>
+<option>보통 모델 (Normal)</option>
+<option>둔한 모델 (Dull)</option>
+</select>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-end">
+<span class="text-sm text-white/70">손절 기준 설정</span>
+<span class="text-neon-red font-bold">- 7.0%</span>
+</div>
+<input class="w-full slider-thumb" max="15" min="1" type="range" value="7"/>
+</div>
+</div>
+<div class="glass-card rounded-3xl p-5 space-y-5">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center border border-white/10">
+<span class="material-symbols-outlined text-white">memory</span>
+</div>
+<div>
+<h4 class="text-white font-bold text-base">NVIDIA Corp.</h4>
+<p class="text-xs text-[#92adc9]">NVDA · $785.38</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<label class="relative flex h-[28px] w-[50px] cursor-pointer items-center rounded-full bg-white/10 p-1 has-[:checked]:bg-primary transition-all duration-300">
+<div class="h-full aspect-square rounded-full bg-white shadow-md"></div>
+<input class="invisible absolute" type="checkbox"/>
+</label>
+<span class="text-[10px] text-white/30 font-medium">개별 자동매매</span>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center text-sm">
+<span class="text-white/70">AI 민감도 모델</span>
+<select class="bg-white/5 border border-white/10 rounded-lg text-xs py-1.5 pl-3 pr-8 focus:ring-primary focus:border-primary text-white opacity-50">
+<option>예민한 모델 (Sensitive)</option>
+<option>보통 모델 (Normal)</option>
+<option selected="">둔한 모델 (Dull)</option>
+</select>
+</div>
+</div>
+<div class="space-y-3 opacity-50">
+<div class="flex justify-between items-end">
+<span class="text-sm text-white/70">손절 기준 설정</span>
+<span class="text-white/50 font-bold">- 5.0%</span>
+</div>
+<input class="w-full slider-thumb" disabled="" max="15" min="1" type="range" value="5"/>
+</div>
+</div>
+</section>
+<div class="m-6 p-4 rounded-2xl bg-white/5 border border-white/5 flex gap-3 items-start">
+<span class="material-symbols-outlined text-neon-blue text-xl">info</span>
+<p class="text-[11px] text-[#92adc9] leading-relaxed">
+                    각 종목별로 설정된 리스크 범위를 초과할 경우 AI가 자동으로 해당 종목의 매매를 중지하거나 손절을 실행합니다. 전체 시장 변동성이 큰 경우 모든 자동매매가 일시 중지될 수 있습니다.
+                </p>
+</div>
+</main>
+<div class="absolute bottom-0 left-0 right-0 p-4 bg-background-dark/95 backdrop-blur-2xl border-t border-white/5">
+<button class="w-full h-14 bg-primary text-white font-bold rounded-2xl active:scale-[0.98] transition-all shadow-xl shadow-primary/20 flex items-center justify-center gap-2">
+<span>모든 설정 저장</span>
+<span class="material-symbols-outlined text-xl">check_circle</span>
+</button>
+<div class="h-6"></div> 
+</div>
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-background-dark rounded-b-2xl z-[100] hidden md:block"></div>
+</div>
+
+</body></html>
